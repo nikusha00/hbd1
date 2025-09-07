@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>from nikusha</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffe680, #ff99cc);
+        text-align: center;
+        overflow: hidden;
+        min-height: 100vh;
+      }
+
+      h1 {
+        margin-top: 50px;
+        font-size: 48px;
+        color: #cc0066;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.12);
+      }
+
+      p {
+        font-size: 18px;
+        color: #660033;
+        max-width: 700px;
+        margin: 12px auto;
+      }
+
+      .card {
+        background: white;
+        margin: 30px auto;
+        padding: 22px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        max-width: 640px;
+      }
+
+      button {
+        background: #ff6699;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 18px;
+        border-radius: 24px;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+      }
+      button:hover {
+        transform: translateY(-3px);
+      }
+
+      /* ბუშტების სტილი */
+      .balloon {
+        position: absolute;
+        bottom: -150px;
+        pointer-events: none;
+        user-select: none;
+        will-change: transform, opacity;
+        transform-origin: center;
+        opacity: 1;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        70% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120vh) scale(1.05);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎂 გილოცავ დაბადების დღეს! 🎉</h1>
+    <p>ბევრი არ დალიოთ</p>
+
+    <div class="card">
+      <h2>by nikusha 🎁</h2>
+      <p>გილოცავ ტოო დაბადების დღეს უამრავი სიხარულს გისურვებ ✨</p>
+    </div>
+
+    <button id="surpriseBtn">დააჭირე 🎈</button>
+
+    <script>
+      console.log("script started");
+
+      const colors = ["🎈", "🎉", "🎊", "🥳", "✨"];
+      function createBalloon() {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.textContent = colors[Math.floor(Math.random() * colors.length)];
+        b.style.left = Math.random() * 85 + 5 + "vw";
+        b.style.fontSize = 30 + Math.random() * 40 + "px";
+        b.style.animation =
+          "floatUp " + (6 + Math.random() * 5) + "s linear forwards";
+        document.body.appendChild(b);
+        // გაწმენდა 12s შემდეგ (გადარიცხულია animation-ის დასასრულს)
+        setTimeout(() => {
+          b.remove();
+        }, 12000);
+      }
+
+      // დაიწყე გვერდის ჩატვირთვისთანავე
+      window.addEventListener("load", () => {
+        console.log("page loaded");
+        // ერთი ბუშტი წამში
+        const id = setInterval(createBalloon, 600);
+        // ღილაკი
+        const btn = document.getElementById("surpriseBtn");
+        btn.addEventListener("click", () => {
+          alert("gilocav jigaro  🎂🎁💖");
+        });
+      });
+    </script>
+  </body>
+</html>
